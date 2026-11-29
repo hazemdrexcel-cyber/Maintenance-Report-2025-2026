@@ -73,7 +73,7 @@ td.n{white-space:nowrap;direction:ltr;text-align:right;font-variant-numeric:tabu
 .tab{background:#fff;border:1px solid var(--line);border-bottom:3px solid #dde4ee;color:#1e2b45;border-radius:14px;padding:14px 22px;font-size:17px;font-weight:800;box-shadow:0 2px 10px #2f48580d;display:flex;align-items:center;justify-content:center;gap:10px}
 .tab.on{background:linear-gradient(120deg,#2f4858,#3d5a6c);color:#fff;border-color:#2f4858;border-top:4px solid #f08a24;border-bottom-color:#2f4858;box-shadow:0 8px 20px #2f485833}
 .tab .ic{font-size:20px}
-.hero{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.hero{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
 .verd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .vc{background:#fff;box-shadow:0 2px 10px #2f48580d;border:1px solid var(--line);border-radius:14px;padding:10px 13px;border-right:5px solid var(--lc)}
 .vc .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -234,7 +234,6 @@ header{flex-direction:column;align-items:stretch;gap:10px}
 <div class="hero">
   <div class="kpi" style="--c:var(--teal)"><div class="l">إجمالي تكلفة الصيانة (الصرف من المخزن)</div><div class="v" id="h1"></div><div class="s">ريال سعودي</div></div>
   <div class="kpi" style="--c:var(--blue)"><div class="l">التغير عن نفس الفترة 2025</div><div class="v" id="h2"></div><div class="s" id="h2s"></div></div>
-  <div class="kpi" style="--c:var(--vio)"><div class="l" id="hFl">التوقع لنهاية السنة</div><div class="v" id="hF"></div><div class="s" id="hFs"></div></div>
   <div class="kpi" style="--c:var(--grn)"><div class="l">جاهزية المعدات</div><div class="v" id="h4"></div><div class="s">نسبة الوقت خارج الورشة</div></div>
   <div class="kpi" style="--c:var(--amber)"><div class="l">متوسط الأيام بين عطلين (MTBF)</div><div class="v" id="h5"></div><div class="s">الوسيط لكل المعدات</div></div>
   <div class="kpi" style="--c:var(--rose)"><div class="l">أوامر الصيانة</div><div class="v" id="hO"></div><div class="s" id="hOs"></div></div>
@@ -918,7 +917,7 @@ function render(){
     if(ok&&a5>0)yc=(a6-a5)/a5;const m1=+D.months[first].slice(5),m2=+D.months[LmY].slice(5);yLbl=`${m1===m2?MN[m1-1]:MN[m1-1]+' – '+MN[m2-1]} ${Y} مقابل ${+Y-1}`}
   let lm2=1;y6.forEach((v,m)=>{if(v>0)lm2=m+1});const ytd6=y6.slice(0,lm2).reduce((a,b)=>a+b,0);
   $('h1').textContent=fmt(cost);if(yc===null){$('h2').innerHTML='<span style="color:#6b7a90">—</span>';$('h2s').textContent=yLbl?yLbl.split(' مقابل')[0]+': لا توجد بيانات للسنة السابقة':'لا توجد بيانات'}else{$('h2').innerHTML=`<span style="color:${yc<=0?C.grn:C.red}">${yc>0?'▲ +':'▼ '}${pct(Math.abs(yc))}</span>`;$('h2s').textContent=`${yLbl}: ${fmtK(a6)} مقابل ${fmtK(a5)}`}
-  const y25=y5.reduce((a,b)=>a+b,0);if(ytd6>0){const fc=ytd6/lm2*12;$('hFl').textContent='التوقع لنهاية 2026';$('hF').textContent=fmtK(fc).replace('M',' مليون');$('hFs').textContent=`بمعدل ${fmtK(ytd6/lm2)} شهرياً · 2025 الفعلي ${fmtK(y25)}`;EX.fc=fc}else{$('hFl').textContent='التوقع لنهاية السنة';$('hF').textContent='—';$('hFs').textContent='لا توجد بيانات 2026 داخل الفلتر';EX.fc=0}
+  const y25=y5.reduce((a,b)=>a+b,0);if(!$('hF')){EX.fc=ytd6>0?ytd6/lm2*12:0}else if(ytd6>0){const fc=ytd6/lm2*12;$('hFl').textContent='التوقع لنهاية 2026';$('hF').textContent=fmtK(fc).replace('M',' مليون');$('hFs').textContent=`بمعدل ${fmtK(ytd6/lm2)} شهرياً · 2025 الفعلي ${fmtK(y25)}`;EX.fc=fc}else{$('hFl').textContent='التوقع لنهاية السنة';$('hF').textContent='—';$('hFs').textContent='لا توجد بيانات 2026 داخل الفلتر';EX.fc=0}
   $('h4').textContent=pct(avail);$('h5').textContent=Math.round(mtbfAll)+' يوم';$('hO').textContent=fmt(nO);$('hOs').textContent=`${fmt(nOpen)} مفتوح · ${fmt(nEq)} معدة`;
   // ---- what's new: last month with cost in range ----
   let Lm=-1;for(let i=F.to;i>=F.from;i--)if(mA[i]+mB[i]>0){Lm=i;break}
